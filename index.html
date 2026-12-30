@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Noor — discover business opportunities, jobs and ideas.">
+  <meta name="theme-color" content="#101827">
+  <title>Noor — Opportunities that move you forward</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="announcement">A better way to discover opportunities <span>•</span> Built for ambitious people</div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="NOOR home"><span class="brand-mark">N</span><span>NOOR</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    <nav id="mainNav">
+      <a href="#deals">Business deals</a><a href="#jobs">Find jobs</a><a href="#ideas">Business ideas</a>
+      <a href="#about">About</a><a href="mailto:imbiplob01@gmail.com">Contact</a><button class="nav-admin" id="openAdmin">Team login ↗</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> YOUR NEXT OPPORTUNITY STARTS HERE</div>
+        <h1>Make your next<br><em>move matter.</em></h1>
+        <p class="hero-lead">Explore business deals, discover job opportunities and turn promising ideas into something real.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#deals">Explore opportunities <span>↗</span></a><a class="text-link" href="#ideas">Share an idea <span>→</span></a></div>
+        <div class="hero-proof"><div class="avatar-stack"><i>DB</i><i>+</i><i>✓</i></div><span>A place for people who build what’s next.</span></div>
+      </div>
+      <div class="hero-art" aria-label="Abstract business opportunity illustration">
+        <div class="orb orb-one"></div><div class="orb orb-two"></div>
+        <div class="art-grid"></div>
+        <div class="floating-card card-deal"><span class="mini-icon">↗</span><div><small>OPPORTUNITY</small><strong>New connections</strong></div><b>01</b></div>
+        <div class="floating-card card-growth"><div class="growth-top"><span>Momentum</span><span class="up">↗</span></div><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>Ideas into action</small></div>
+        <div class="hero-stamp">CONNECT<br>CREATE<br><span>GROW.</span></div>
+      </div>
+      <div class="hero-bottom"><span>01 / OPPORTUNITY HUB</span><span>SCROLL TO EXPLORE ↓</span></div>
+    </section>
+
+    <section class="stats-strip"><div><strong id="dealCount">—</strong><span>Live deals</span></div><div><strong id="jobCount">—</strong><span>Open roles</span></div><div><strong id="ideaCount">—</strong><span>Ideas shared</span></div><div class="stats-note">Good things happen<br>when people connect.</div></section>
+
+    <section class="section" id="deals">
+      <div class="section-heading"><div><div class="eyebrow">01 — BUSINESS DEALS</div><h2>Find the right<br><em>opportunity.</em></h2></div><p>Discover partnerships, services and business opportunities. Review details carefully and contact the publisher directly.</p></div>
+      <div class="filter-row"><div class="tabs" data-tabs="deals"><button class="active" data-filter="All">All deals</button><button data-filter="Partnership">Partnership</button><button data-filter="Services">Services</button><button data-filter="Other">Other</button></div><span class="result-count" id="dealsMeta">Loading deals…</span></div>
+      <div class="card-grid" id="dealsGrid"><div class="loading-card">Loading opportunities…</div></div>
+    </section>
+
+    <section class="jobs-section" id="jobs"><div class="section section-inner">
+      <div class="section-heading"><div><div class="eyebrow">02 — CAREER OPPORTUNITIES</div><h2>Work on what<br><em>moves you.</em></h2></div><p>Explore openings shared by the Noor team. Read each listing and apply using the form.</p></div>
+      <div class="filter-row"><div class="tabs" data-tabs="jobs"><button class="active" data-filter="All">All roles</button><button data-filter="Remote">Remote</button><button data-filter="On-site">On-site</button><button data-filter="Hybrid">Hybrid</button></div><span class="result-count" id="jobsMeta">Loading roles…</span></div>
+      <div class="job-list" id="jobsList"><div class="loading-card">Loading jobs…</div></div>
+    </div></section>
+
+    <section class="section ideas-section" id="ideas">
+      <div class="idea-panel"><div class="idea-copy"><div class="eyebrow light">03 — THE IDEA EXCHANGE</div><h2>Have an idea?<br><em>Put it in motion.</em></h2><p>Share a business concept, a problem worth solving or an early-stage project. The team can review your submission and follow up if there’s a fit.</p><a class="btn btn-light" href="#ideaForm">Submit your idea <span>↗</span></a></div><div class="idea-decoration"><div class="idea-ring"></div><div class="idea-note"><span>THINK</span><b>+</b><span>BUILD</span><b>+</b><span>GROW</span></div><div class="idea-index">IDEA<br>NO. 001</div></div></div>
+      <div class="form-wrap" id="ideaForm"><div class="form-heading"><div class="eyebrow">MAKE THE FIRST MOVE</div><h3>Share your idea</h3><p>Give us enough context to understand what you’re thinking.</p></div>
+        <form id="ideaSubmitForm" class="stack-form"><label>Your name<input name="name" maxlength="100" required placeholder="Full name"></label><label>Email address<input name="email" type="email" maxlength="254" required placeholder="you@example.com"></label><label>Idea title<input name="title" maxlength="140" required placeholder="What is your idea called?"></label><label>Describe your idea<textarea name="description" maxlength="4000" rows="5" required placeholder="What problem does it solve? Who might benefit?"></textarea></label><button class="btn btn-primary" type="submit">Send idea <span>↗</span></button><p class="form-message" id="ideaMessage" aria-live="polite"></p><small>Only share information you are comfortable submitting. Do not include passwords, identity documents or confidential third-party information.</small></form>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about"><div class="eyebrow">04 — WHY NOOR</div><div class="about-layout"><h2>One bridge.<br><em>More possibilities.</em></h2><div><p>Noor brings opportunities into one clear place. Whether you’re exploring a partnership, looking for work or developing an idea, start with useful information and make informed decisions.</p><div class="about-points"><span><b>01</b> Clear listings</span><span><b>02</b> Direct applications</span><span><b>03</b> Ideas welcome</span></div></div></div></section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#home"><span class="brand-mark">N</span><span>NOOR</span></a><span>Connect. Create. Grow.</span><a href="mailto:imbiplob01@gmail.com">Contact: imbiplob01@gmail.com</a><span>© <span id="year"></span> NOOR</span></footer>
+
+  <div class="modal-backdrop" id="applyModal" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="applyTitle"><button class="modal-close" data-close="applyModal" aria-label="Close">×</button><div class="eyebrow">CAREER APPLICATION</div><h3 id="applyTitle">Apply for this role</h3><p id="applyRoleLabel" class="muted"></p><form id="applicationForm" class="stack-form"><input type="hidden" name="job_id"><label>Full name<input name="name" required maxlength="100" autocomplete="name"></label><label>Email<input name="email" type="email" required maxlength="254" autocomplete="email"></label><label>Phone (optional)<input name="phone" maxlength="40" autocomplete="tel"></label><label>Short introduction<textarea name="cover_note" rows="4" maxlength="3000" placeholder="Tell us briefly why this role interests you."></textarea></label><label>CV / portfolio link (optional)<input name="cv_url" type="url" maxlength="500" placeholder="https://..."></label><button class="btn btn-primary" type="submit">Submit application ↗</button><p class="form-message" id="applicationMessage" aria-live="polite"></p><small>By submitting, you agree that the Noor team may review this information for this application.</small></form></section></div>
+
+  <div class="modal-backdrop" id="adminModal" hidden><section class="modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="adminTitle"><button class="modal-close" data-close="adminModal" aria-label="Close">×</button><div class="eyebrow">NOOR TEAM CONTROL</div><h3 id="adminTitle">Team dashboard</h3><div id="authPanel"><p class="muted">Sign in with an authorized team account.</p><form id="loginForm" class="stack-form"><label>Email<input name="email" type="email" required autocomplete="username"></label><label>Password<input name="password" type="password" required autocomplete="current-password"></label><button class="btn btn-primary" type="submit">Sign in securely ↗</button><p class="form-message" id="loginMessage" aria-live="polite"></p></form></div><div id="dashboard" hidden><div class="dashboard-top"><span id="teamEmail"></span><button class="btn btn-small btn-outline" id="logoutBtn">Sign out</button></div><div class="dash-tabs"><button class="active" data-dash="overview">Overview</button><button data-dash="deals">Deals</button><button data-dash="jobs">Jobs</button><button data-dash="applications">Applications</button><button data-dash="ideas">Ideas</button></div><div id="dashContent"></div></div></section></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
